@@ -1,0 +1,42 @@
+# Nome do Workflow que aparecerá na aba "Actions" do seu repositório
+name: Deploy to GitHub Pages
+
+# Gatilho: Este workflow será executado sempre que houver um push na branch 'main'
+on:
+  push:
+    branches:
+      - main
+
+# Permissões necessárias para que a Action possa publicar no GitHub Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Define o que será executado
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest # Usa uma máquina virtual Linux para rodar os comandos
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3 # Baixa o código do seu repositório
+
+      - name: Set up Python
+        uses: actions/setup-python@v4 # Configura o ambiente Python
+        with:
+          python-version: '3.10' # Define a versão do Python
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt # Instala as bibliotecas necessárias
+
+      - name: Build the HTML file
+        run: |
+          python main.py # Executa seu script principal para gerar o HTML
+
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v3 # Action que faz a mágica de publicar
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist # Publica apenas o conteúdo do diretório 'dist'
+          user_name: 'github-actions[bot]'
+          user_email: 'github-actions[bot]@users.noreply.github.com'

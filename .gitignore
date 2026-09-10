@@ -1,0 +1,9 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.pyc
+
+# Generated files and cache
+dist/
+index.html
+simulador_eleitoral.html
+brazil_states.json
